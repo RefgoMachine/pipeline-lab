@@ -14,7 +14,7 @@ on:
   with:
     images: ghcr.io/refgomachine/pipeline-lab
     tags: |
-      type=sha,prefix=sha-
+      type=sha,prefix=sha-,format=long
       type=semver,pattern={{version}}
       type=raw,value=latest,enable={{is_default_branch}}
 
@@ -43,7 +43,7 @@ on:
 ```
 
 Что добавил:
-- `type=sha,prefix=sha-` → тег `sha-<хэш>` на каждый коммит;
+- `type=sha,prefix=sha-,format=long` → тег `sha-<полный хэш>` на каждый коммит;
 - `type=semver,pattern={{version}}` → семвер из git-тега (для `v0.1.0` — `0.1.0`);
 - `type=raw,value=latest,enable={{is_default_branch}}` → `latest` только на ветке main;
 - `APP_VERSION=${{ github.ref_name }}` → название тега или ветки, вместо хэша.
