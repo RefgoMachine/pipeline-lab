@@ -61,7 +61,9 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/refgomachine/pipeline-lab:sha-${{ github.sha }}
-          severity: CRITICAL
+          severity: CRITICAL,HIGH
+          ignore-unfixed: "true"
+          trivyignores: .trivyignore
           exit-code: "1"
 
       - name: Login to GHCR
@@ -81,3 +83,4 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
